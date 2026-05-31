@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Tata Surya - Shava Phiyan Anantha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+    <audio id="bg-music" loop><source src="backsoundnew.mp3" type="audio/mpeg"></audio>
+    <audio id="quiz-music" ><source src="kuis_song.mp3" type="audio/mpeg"></audio>
+    <audio id="click-sound"><source src="click.mp3" type="audio/mpeg"></audio>
+    <audio id="win-sound-high"><source src="skor tinggi.mp3" type="audio/mpeg"></audio>
+    <audio id="win-sound-low"><source src="skor rendah.mp3" type="audio/mpeg"></audio>
+    <audio id="vo-narasi"><source src="" type="audio/mpeg"></audio>
+    <audio id="kuis-sound" ><source src="kuis.mp3" type="audio/mpeg"></audio>
+
+    <img id="speaker-icon" src="settings_icon.png" class="btn-settings" style="position: fixed; top: 25px; right: 25px; bottom: auto;" onclick="toggleSettings()" alt="Settings">
+
+    <div id="settings-overlay">
+        <div class="info-panel" style="max-width: 400px; text-align: center;">
+            <h2>SETTINGS</h2>
+            <p>Volume Control</p>
+            <input type="range" min="0" max="1" step="0.1" value="0.5" oninput="setVolume(this.value)" style="width: 80%;">
+            <button class="btn-action" style="width: 100%; margin-bottom: 15px;" onclick="toggleMute()" id="btn-mute">Mute All Audio</button>
+            <button class="btn-action" style="width: 100%; background: #2e7d32; color: white;" onclick="toggleSettings(); backToHome()">MENU UTAMA 🏠</button>
+            <button class="btn-action" style="width: 100%; background: #ff4444; color: white;" onclick="toggleSettings()">TUTUP</button>
+        </div>
+    </div>
+
+    <div id="page-splash" class="page active">
+        <img src="roket.png" id="main-rocket" class="rocket floating-anim">
+        <h1>JELAJAH TATA SURYA</h1>
+        <img src="start.png" class="btn-start" onclick="launchMission()">
+    </div>
+
+    <div id="page-menu-utama" class="page">
+        <img src="back.png" class="btn-back" onclick="playClick(); pindahHalaman('page-splash')">
+        <h1>COMMAND CENTER</h1>
+        <div class="menu-container">
+            <div class="menu-item" onclick="playClick(); pindahHalaman('page-tujuan')">
+                <img src="materi.png" class="btn-menu">
+                <div class="btn-label">DATA MATERI</div>
+            </div>
+            <div class="menu-item" onclick="playClick(); pindahHalaman('page-kuis')">
+                <img src="games.png" class="btn-menu">
+                <div class="btn-label">MISI KUIS</div>
+            </div>
+            <div class="menu-item" onclick="playClick(); pindahHalaman('page-video-edukasi')">
+                <img src="video.png" class="btn-menu" style="filter: hue-rotate(90deg) drop-shadow(0 0 12px var(--glow));">
+                <div class="btn-label">BIOSKOP SPACE</div>
+            </div>
+            <div class="menu-item" onclick="playClick(); pindahHalaman('page-about')">
+                <img src="about.png" class="btn-menu">
+                <div class="btn-label">DATA CREW</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-tujuan" class="page">
+        <img src="back.png" class="btn-back" onclick="playClick(); pindahHalaman('page-menu-utama')">
+        <div class="info-panel" style="max-width: 800px; text-align: center;">
+            <h2>TUJUAN PEMBELAJARAN</h2>
+            <ul style="text-align: left; font-size: 1.2rem; line-height: 2.2; margin: 30px 0;">
+                <li>Mengenal karakteristik fisik dan atmosfer setiap planet.</li>
+                <li>Memahami urutan objek tata surya berdasarkan jaraknya.</li>
+                <li>Mengidentifikasi fakta unik setiap planet.</li>
+            </ul>
+            <button class="btn-action" onclick="playClick(); pindahHalaman('page-intro-materi'); playVO('awalmateri');">AYO MULAI!</button>
+        </div>
+    </div>
+
+    <div id="page-intro-materi" class="page">
+        <img src="back.png" class="btn-back" onclick="playClick(); pindahHalaman('page-tujuan')">
+        <h2 style="color: var(--glow);">ARSIP TATA SURYA</h2>
+        
+        <model-viewer src="solar_system.glb" auto-rotate camera-controls style="width: 80%; height: 350px;"></model-viewer>
+        
+        <div class="info-panel" style="max-width: 850px; text-align: center; margin-top: 15px;">
+            <p>Tata Surya bukan sekadar kumpulan planet, melainkan <b>tarian raksasa</b> yang berputar mengelilingi Matahari.</p>
+            
+            <hr style="border: 1px dashed var(--glow); margin: 20px 0;">
+            
+            <h3 style="color: #ffff00; text-shadow: 0 0 10px rgba(0,212,255,0.4); font-size: 1.2rem; margin-bottom: 15px;">
+                ☄️ IDENTIFIKASI BENDA LANGIT LAINNYA
+            </h3>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px;">
+                <button class="btn-action" style="padding: 10px 20px; font-size: 0.85rem; margin-top: 0;" onclick="bukaTabLangit('satelit', this)">🛰️ Satelit</button>
+                <button class="btn-action" style="padding: 10px 20px; font-size: 0.85rem; margin-top: 0; background: rgba(255,255,255,0.1); color: white;" onclick="bukaTabLangit('asteroid', this)">🪨 Asteroid</button>
+                <button class="btn-action" style="padding: 10px 20px; font-size: 0.85rem; margin-top: 0; background: rgba(255,255,255,0.1); color: white;" onclick="bukaTabLangit('komet', this)">☄️ Komet</button>
+                <button class="btn-action" style="padding: 10px 20px; font-size: 0.85rem; margin-top: 0; background: rgba(255,255,255,0.1); color: white;" onclick="bukaTabLangit('meteor', this)">🌠 Meteoroid</button>
+            </div>
+            
+            <div id="box-info-langit" style="background: rgba(0,0,0,0.4); border: 2px solid rgba(0,212,255,0.3); border-radius: 20px; padding: 25px; text-align: left; min-height: 120px; transition: all 0.3s ease; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 250px;">
+                    <b style="color: var(--glow); font-size: 1.1rem;">🛰️ SATELIT:</b>
+                    <p style="margin: 8px 0 0 0; line-height: 1.6; font-size: 0.95rem;">Benda langit yang mengorbit planet atau benda induk lainnya. Satelit terbagi menjadi dua, yaitu satelit alami (seperti Bulan yang mengitari Bumi) dan satelit buatan yang diluncurkan manusia untuk keperluan komunikasi dan penelitian.</p>
+                </div>
+                <div style="width: 120px; height: 120px; border-radius: 15px; overflow: hidden; border: 2px solid var(--glow); display: flex; justify-content: center; align-items: center; background: #000; margin: auto;">
+                    <img src="satelit.png" style="width: 90%; height: 90%; object-fit: contain;">
+                </div>
+            </div>
+            <hr style="border: 1px dashed var(--glow); margin: 25px 0 20px 0;">
+
+            <button class="btn-action" onclick="playClick(); pindahHalaman('page-pilih-planet')">IDENTIFIKASI PLANET Utama 🚀</button>
+        </div>
+    </div>
+
+    <div id="page-pilih-planet" class="page">
+        <img src="back.png" class="btn-back" onclick="playClick(); pindahHalaman('page-intro-materi')">
+        <h1>DATABASE PLANET</h1>
+        <div class="grid-planet">
+            <div class="planet-card" style="border-color: #ffcc00; background: rgba(255, 204, 0, 0.05);" onclick="bukaMateri('matahari')">
+                <h3>MATAHARI</h3>
+            </div>
+            <div class="planet-card" style="border-color: #a5a5a5;" onclick="bukaMateri('merkurius')"><h3>MERKURIUS</h3></div>
+            <div class="planet-card" style="border-color: #e3bb76;" onclick="bukaMateri('venus')"><h3>VENUS</h3></div>
+            <div class="planet-card" style="border-color: #2e7d32;" onclick="bukaMateri('bumi')"><h3>BUMI</h3></div>
+            <div class="planet-card" style="border-color: #ffff00;" onclick="bukaMateri('bulan')"><h3>BULAN</h3></div>
+            <div class="planet-card" style="border-color: #ff4500;" onclick="bukaMateri('mars')"><h3>MARS</h3></div>
+            <div class="planet-card" style="border-color: #d39c7e;" onclick="bukaMateri('jupiter')"><h3>JUPITER</h3></div>
+            <div class="planet-card" style="border-color: #f4e4bc;" onclick="bukaMateri('saturnus')"><h3>SATURNUS</h3></div>
+            <div class="planet-card" style="border-color: #afeeee;" onclick="bukaMateri('uranus')"><h3>URANUS</h3></div>
+            <div class="planet-card" style="border-color: #00008b;" onclick="bukaMateri('neptunus')"><h3>NEPTUNUS</h3></div>
+        </div>
+    </div>
+
+    <div id="page-materi-detail" class="page">
+        <img src="back.png" class="btn-back" onclick="playClick(); pindahHalaman('page-pilih-planet')">
+        <div style="display: flex; width: 95%; gap: 40px; align-items: center;">
+            <div style="width: 50%; text-align: center;">
+                <p id="loading-text" style="color: var(--glow); font-weight: bold;">Loading 3D Model...</p>
+                <model-viewer id="viewer-detail" src="" auto-rotate camera-controls style="width: 100%; height: 550px;"></model-viewer>
+            </div>
+            <div class="info-panel">
+                <h2 id="judul-planet">PLANET</h2>
+                <div class="detail-wrapper">
+                    <div class="content-card"><h3>🌍 PENJELASAN</h3><p id="penjelasan-planet"></p></div>
+                    <div class="content-card"><h3>✨ KARAKTERISTIK</h3><ul id="list-ciri"></ul></div>
+                    <div class="content-card"><h3>📊 DATA ASTRONOMI</h3><div class="data-grid" id="data-planet"></div></div>
+                    <div class="content-card"><h3>🚀 FAKTA UNIK</h3><ul id="list-fact"></ul></div>
+                    <div class="content-card"><h3>☀️ JARAK</h3><p id="jarak-planet" style="font-weight: bold; color: var(--glow); font-size: 1.3rem; text-align:center;"></p></div>
+                </div>
+                <button class="btn-action" onclick="playClick(); pindahHalaman('page-pilih-planet')">GANTI TARGET</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-kuis" class="page">
+        <img src="back.png" class="btn-back" onclick="playClick(); kembaliDariKuis()">      
+        <div id="quiz-lobby-view">
+            <h1>MISI PENGETAHUAN</h1>
+            <div class="quiz-lobby-wrapper">
+                <div class="quiz-card-mode" onclick="startQuiz('pilgan')"><h2>PILGAN</h2><p>Teori Astronomi</p></div>
+                <div class="quiz-card-mode" onclick="startQuiz('float')"><h2>TANGKAP</h2><p>Misi Visual</p></div>
+                <div class="quiz-card-mode" onclick="startQuiz('drag')"><h2>ORBIT</h2><p>Susun Planet</p></div>
+            </div>
+        </div>
+            <div id="quiz-play-view" style="display: none; width: 100%; text-align: center;">
+            <div id="quiz-meta-container">
+                <div id="progress-text" style="font-weight: bold; color: var(--glow); font-size: 1.3rem;">SOAL 1 / 5</div>
+                <div class="progress-container"><div id="progress-bar"></div></div>
+            </div>
+            <div id="pilgan-view" class="quiz-box-style" style="display: none; margin: auto;">
+                <h3 id="pilgan-quest" style="color: var(--glow); font-size: 2rem;">?</h3>
+                <div id="pilgan-opts" class="pilgan-opts-grid"></div>
+            </div>
+            <div id="floating-view" style="display: none;">
+                <h2 id="float-quest" style="color: #ffff00; font-size: 2rem;">Tangkap Planetnya!</h2>
+                <div id="quiz-floating-area"></div>
+            </div>
+            <div id="drag-view" style="display: none; width: 100%;">
+                <h2 style="color: #ffff00; margin-bottom: 25px;">URUTKAN POSISI BERDASARKAN JARAK MATAHARI</h2>
+                <div class="orbit-track" id="orbit-slots"></div>
+                <div id="planet-items" style="display: flex; flex-wrap: wrap; justify-content: center; padding: 20px;"></div>
+            </div>
+            <div id="quiz-feedback-box"></div>
+        </div>
+        
+        <div id="score-view" class="page">
+            <div class="score-card-mewah" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 5, 15, 0.95)); border: 3px solid var(--glow); border-radius: 40px; padding: 45px; text-align: center; box-shadow: 0 0 40px rgba(0, 212, 255, 0.4); backdrop-filter: blur(20px); width: 100%; max-width: 550px;">
+                
+                <div style="font-size: 3.5rem; margin-bottom: 10px; filter: drop-shadow(0 0 10px var(--glow));">🏅</div>
+                
+                <h1 style="font-size: 1.8rem; letter-spacing: 3px; margin: 0; text-shadow: 0 0 10px var(--glow);">RAPOR MISI GALAKSI</h1>
+                <p style="color: #aaa; font-size: 0.85rem; margin: 5px 0 25px 0; font-family: 'Orbitron';">OFFICIAL ASTRONAUT CERTIFICATE</p>
+                
+                <div style="background: rgba(0,0,0,0.4); border: 2px dashed var(--glow); border-radius: 20px; padding: 20px; margin-bottom: 25px;">
+                    <span style="color: #aaa; font-size: 0.9rem; display: block; letter-spacing: 1px;">SKOR KELULUSAN</span>
+                    <h2 id="score-text" style="font-size: 4.5rem; color: #ffff00; text-shadow: 0 0 25px #ffff00; margin: 10px 0; font-weight: 800;">0</h2>
+                </div>
+                
+                <p id="congrats-text" style="font-size: 1.1rem; line-height: 1.6; min-height: 60px; color: white; margin-bottom: 30px; padding: 0 10px;"></p>
+                
+                <div style="display: flex; gap: 15px; width: 100%;">
+                    <button class="btn-action" style="flex: 1; padding: 15px 0; font-size: 0.95rem; background: #ffff00; color: #000; box-shadow: 0 0 15px #ffff00;" onclick="playClick(); restartKuisSekarang();">
+                        🔄 COBA LAGI
+                    </button>
+                    <button class="btn-action" style="flex: 1; padding: 15px 0; font-size: 0.95rem; margin-top: 20px;" onclick="playClick(); pindahHalaman('page-menu-utama')">
+                        🏠 KEMBALI BASE
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <div id="page-video-edukasi" class="page">
+        <img src="back.png" class="btn-back" onclick="playClick(); pindahHalaman('page-menu-utama'); stopVideoUtama();">
+        <h2 style="color: var(--glow); text-shadow: 0 0 10px var(--glow); margin-bottom: 5px;">🎬 BIOSKOP MINI GALAKSI</h2>
+        <p style="color: #aaa; margin-bottom: 20px; font-size: 0.9rem;">Tonton animasi sains seru langsung dari kokpitmu!</p>
+
+        <div class="video-screen-container">
+            <iframe 
+                id="main-video-frame"
+                width="100%" 
+                height="100%" 
+                src="https://www.youtube.com/embed/2EgP_zSOKN4?enablejsapi=1" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <h3 id="current-video-title" style="color: #ffff00; margin: 15px 0 25px 0; font-size: 1.1rem; text-align: center;">
+            NOW PLAYING: 🌟 MISI 1: Menjelajahi Asal-Usul Tata Surya
+        </h3>
+
+        <div class="video-playlist-grid">
+            <button class="btn-playlist active" onclick="gantiVideo('2EgP_zSOKN4', '🌟 MISI 1: Menjelajahi Asal-Usul Tata Surya', this)">
+                <span style="font-size: 1.8rem;">🚀</span>
+                <span>Misi 1: Rahasia Tata Surya</span>
+            </button>
+            <button class="btn-playlist" onclick="gantiVideo('5erAxC7g1XE', '🌍 MISI 2: Tarian Revolusi Bumi & Misteri Perubahan Musim', this)">
+                <span style="font-size: 1.8rem;">☀️</span>
+                <span>Misi 2: Revolusi & Musim</span>
+            </button>
+            <button class="btn-playlist" onclick="gantiVideo('vevw-MPLwLo', '🌀 MISI 3: Horor Galaksi! Jika Bumi Berhenti Berputar', this)">
+                <span style="font-size: 1.8rem;">🌎</span>
+                <span>Misi 3: Rotasi & Gravitasi</span>
+            </button>
+            <button class="btn-playlist" onclick="gantiVideo('nObbUEgLGVc', '🪐 MISI 4: Karakteristik Raksasa Gas & Planet Terestrial', this)">
+                <span style="font-size: 1.8rem;">🌌</span>
+                <span>Misi 4: Arsip Data Planet</span>
+            </button>
+            <button class="btn-playlist" onclick="gantiVideo('UVomHYREFZA', '☄️ MISI 5: Berburu Pluto & Misteri Planet Kerdil yang Terasing', this)">
+                <span style="font-size: 1.8rem;">🔮</span>
+                <span>Misi 5: Dunia Planet Kerdil</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="page-about" class="page">
+        <img src="back.png" class="btn-back" onclick="playClick(); pindahHalaman('page-menu-utama')">
+        <div class="about-card-glow">
+            <h2>MISSION CONTROL</h2>
+            <p style="font-size: 2.2rem; margin: 25px 0;"><b>SHAVA PHIYAN ANANTHA</b></p>
+            <p style="color: var(--glow); font-size: 1.6rem;">NPM: 2413025047</p>
+            <p>Pendidikan Teknologi Informasi - Unila</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

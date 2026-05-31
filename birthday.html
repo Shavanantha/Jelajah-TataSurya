@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kado Spesial Buat Kamu 💖</title>
+    <!-- Kita pakai font yang lucu tapi clean -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ffafcc;   /* Pink Pastel */
+            --secondary: #a2d2ff; /* Biru Pastel */
+            --accent: #ffee93;    /* Kuning Pastel */
+            --text: #5f6368;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: #fcfcfc; /* Background luar abu-abu sangat muda */
+            color: var(--text);
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Container utama agar konten rapi di tengah layar HP */
+        .mobile-container {
+            width: 100%;
+            max-width: 480px; /* Batas lebar di PC agar tidak terlalu molor */
+            background-color: var(--white);
+            min-height: 100vh;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05); /* Shadow halus di PC */
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* ----- Bagian Foto ----- */
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            border-radius: 50%;
+            border: 8px solid var(--primary);
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 175, 204, 0.3);
+            position: relative;
+            z-index: 2;
+            transform: scale(0); /* Buat animasi muncul */
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards 0.3s;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Agar foto tidak gepeng */
+        }
+
+        /* ----- Bagian Judul HBD ----- */
+        .hbd-title {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 32px;
+            color: var(--primary);
+            text-align: center;
+            margin: 10px 0 5px 0;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1s;
+        }
+
+        .name-title {
+            font-size: 20px;
+            color: var(--text);
+            text-align: center;
+            margin: 0 0 30px 0;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.2s;
+        }
+
+        /* ----- Bagian Ucapan (Personal Message) ----- */
+        .ucapan-container {
+            background-color: #fdf2f7; /* Pink sangat pudar */
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px dashed var(--primary);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 1s forwards 1.5s;
+        }
+
+        .ucapan-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+            white-space: pre-wrap; /* Penting! Agar enter di kode terbaca di browser */
+        }
+
+        .pemberi-ucapan {
+            font-weight: 700;
+            text-align: right;
+            margin-top: 15px;
+            color: var(--primary);
+        }
+
+        /* ----- Tombol Interaktif ----- */
+        .btn-love {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            width: 80%;
+            margin: 10px auto 30px auto;
+            box-shadow: 0 5px 15px rgba(255, 175, 204, 0.4);
+            transition: all 0.2s ease;
+            opacity: 0;
+            animation: fadeIn 1s forwards 2s;
+        }
+
+        .btn-love:active {
+            transform: scale(0.95) translateY(2px);
+            box-shadow: 0 2px 5px rgba(255, 175, 204, 0.4);
+        }
+
+        /* ----- Animasi ----- */
+        @keyframes popIn {
+            to { transform: scale(1); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Efek Love Hati Pas Tombol Di-tap --- */
+        .falling-love {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes falling {
+            0% { transform: translateY(0) scale(0); opacity: 1; }
+            100% { transform: translateY(200px) scale(1.5) rotate(20deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    
+    <!-- Area Foto -->
+    <div class="photo-frame">
+        <!-- PENTING: Pastikan ada file 'foto.jpg' di folder yang sama -->
+        <img src="foto.jpg" alt="Foto Teman Kamu">
+    </div>
+
+    <!-- Judul -->
+    <h1 class="hbd-title">HAPPY<br>BIRTHDAY!</h1>
+    <h2 class="name-title">[Nama Temen Kamu Disini]</h2>
+
+    <!-- Area Ucapan -->
+    <div class="ucapan-container">
+        <p class="ucapan-text">
+Haii [Nama Temen],
+Di hari spesial ini, aku cuma mau bilang...
+
+[MASUKIN UCAPAN PANJANG DARI KAMU DISINI. Bebas mau enter-enter, nanti formatnya bakal sama kayak yang kamu tulis di kode ini. Misal: Semoga panjang umur, sehat selalu, makin jago *coding*-nya! Gausah pusing sama *bugs*, nanti kita *fix* bareng-bareng. HEHE. Pokoknya wishes terbaik buat kamu!]
+
+With love,
+        </p>
+        <p class="pemberi-ucapan">- [Nama Kamu] -</p>
+    </div>
+
+    <!-- Tombol Interaktif -->
+    <button class="btn-love" onclick="makeItRain()">Tap for Love! 💖</button>
+
+</div>
+
+<script>
+    // Fungsi untuk memunculkan efek hujan hati pas tombol ditekan
+    function makeItRain() {
+        const container = document.querySelector('.mobile-container');
+        const loveEmojis = ['💖', '💝', '🌸', '✨', '💕'];
+
+        for (let i = 0; i < 15; i++) {
+            const love = document.createElement('div');
+            love.className = 'falling-love';
+            love.innerHTML = loveEmojis[Math.floor(Math.random() * loveEmojis.length)];
+            
+            // Posisi random horizontal (lebar)
+            love.style.left = Math.random() * 80 + 10 + '%';
+            // Posisi random vertical (mulai dari area ucapan)
+            love.style.top = Math.random() * 20 + 40 + '%';
+            
+            // Variasi ukuran dan durasi
+            const duration = Math.random() * 1.5 + 1;
+            const size = Math.random() * 10 + 20;
+            love.style.fontSize = size + 'px';
+            
+            // Terapkan animasi
+            love.style.animation = `falling ${duration}s ease-out forwards`;
+            
+            container.appendChild(love);
+
+            // Hapus element love dari HTML setelah selesai
+            setTimeout(() => {
+                love.remove();
+            }, duration * 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
